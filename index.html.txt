@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DietOS — Girish's Transformation OS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="logo-icon">⚡</span>
+      <h1>DietOS</h1>
+      <p>Personal Transformation Operating System</p>
+    </div>
+    <div class="login-form">
+      <input type="password" id="passwordInput" placeholder="Enter password" class="login-input" />
+      <button onclick="attemptLogin()" class="login-btn">ENTER</button>
+      <p id="loginError" class="login-error"></p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">DietOS</span>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">OVERVIEW</span>
+      <a href="#" class="nav-item active" onclick="showModule('dashboard')"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
+      <a href="#" class="nav-item" onclick="showModule('calendar')"><span class="nav-icon">📅</span><span>Calendar</span></a>
+      <a href="#" class="nav-item" onclick="showModule('analytics')"><span class="nav-icon">📊</span><span>Analytics</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">NUTRITION</span>
+      <a href="#" class="nav-item" onclick="showModule('diet')"><span class="nav-icon">🥗</span><span>Diet Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('calories')"><span class="nav-icon">🔥</span><span>Calories & Macros</span></a>
+      <a href="#" class="nav-item" onclick="showModule('water')"><span class="nav-icon">💧</span><span>Water Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('supplements')"><span class="nav-icon">💊</span><span>Supplements</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">FITNESS</span>
+      <a href="#" class="nav-item" onclick="showModule('gym')"><span class="nav-icon">💪</span><span>Gym Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('cardio')"><span class="nav-icon">🏃</span><span>Cardio Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('pr')"><span class="nav-icon">🏆</span><span>PR Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('bodyparts')"><span class="nav-icon">🫀</span><span>Body Parts</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">BODY</span>
+      <a href="#" class="nav-item" onclick="showModule('weight')"><span class="nav-icon">⚖️</span><span>Weight & Body</span></a>
+      <a href="#" class="nav-item" onclick="showModule('sleep')"><span class="nav-icon">😴</span><span>Sleep Tracker</span></a>
+      <a href="#" class="nav-item" onclick="showModule('mood')"><span class="nav-icon">😊</span><span>Mood & Energy</span></a>
+      <a href="#" class="nav-item" onclick="showModule('photos')"><span class="nav-icon">📸</span><span>Progress Photos</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">RECORDS</span>
+      <a href="#" class="nav-item" onclick="showModule('journal')"><span class="nav-icon">📓</span><span>Fitness Journal</span></a>
+      <a href="#" class="nav-item" onclick="showModule('streaks')"><span class="nav-icon">🔥</span><span>Streaks</span></a>
+      <a href="#" class="nav-item" onclick="showModule('achievements')"><span class="nav-icon">🎖️</span><span>Achievements</span></a>
+      <a href="#" class="nav-item" onclick="showModule('backup')"><span class="nav-icon">💾</span><span>Backup & Restore</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <button onclick="logout()" class="logout-btn">⏻ Logout</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="today-date" id="todayDate"></div>
+        <div class="daily-score-badge" id="topbarScore">Score: 0</div>
+      </div>
+    </div>
+
+    <!-- MODULES -->
+
+    <!-- DASHBOARD -->
+    <div id="module-dashboard" class="module active">
+      <div class="module-header">
+        <h2>Welcome back, <span class="accent">Girish</span> 💪</h2>
+        <p class="subtitle">Your transformation at a glance</p>
+      </div>
+      <div class="score-hero">
+        <div class="score-ring-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="ring-fill" id="dashScoreRing"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="dashScoreNum">0</div>
+            <div class="score-label">TODAY</div>
+          </div>
+        </div>
+        <div class="score-breakdown">
+          <div class="score-item"><span class="si-label">🥗 Diet</span><div class="si-bar"><div class="si-fill" id="sd-diet"></div></div><span class="si-val" id="sv-diet">0/30</span></div>
+          <div class="score-item"><span class="si-label">💪 Gym</span><div class="si-bar"><div class="si-fill" id="sd-gym"></div></div><span class="si-val" id="sv-gym">0/20</span></div>
+          <div class="score-item"><span class="si-label">🏃 Cardio</span><div class="si-bar"><div class="si-fill" id="sd-cardio"></div></div><span class="si-val" id="sv-cardio">0/15</span></div>
+          <div class="score-item"><span class="si-label">💧 Water</span><div class="si-bar"><div class="si-fill" id="sd-water"></div></div><span class="si-val" id="sv-water">0/10</span></div>
+          <div class="score-item"><span class="si-label">😴 Sleep</span><div class="si-bar"><div class="si-fill" id="sd-sleep"></div></div><span class="si-val" id="sv-sleep">0/10</span></div>
+          <div class="score-item"><span class="si-label">💊 Supps</span><div class="si-bar"><div class="si-fill" id="sd-supps"></div></div><span class="si-val" id="sv-supps">0/15</span></div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card" onclick="showModule('diet')">
+          <div class="dc-icon">🥗</div>
+          <div class="dc-info">
+            <div class="dc-title">Diet Today</div>
+            <div class="dc-val" id="dd-diet">0%</div>
+          </div>
+          <div class="dc-progress"><div class="dc-bar" id="db-diet"></div></div>
+        </div>
+        <div class="dash-card" onclick="showModule('water')">
+          <div class="dc-icon">💧</div>
+          <div class="dc-info">
+            <div class="dc-title">Water Today</div>
+            <div class="dc-val" id="dd-water">0 / 4L</div>
+          </div>
+          <div class="dc-progress"><div class="dc-bar" id="db-water"></div></div>
+        </div>
+        <div class="dash-card" onclick="showModule('gym')">
+          <div class="dc-icon">💪</div>
+          <div class="dc-info">
+            <div class="dc-title">Gym Today</div>
+            <div class="dc-val" id="dd-gym">Rest</div>
+          </div>
+        </div>
+        <div class="dash-card" onclick="showModule('weight')">
+          <div class="dc-icon">⚖️</div>
+          <div class="dc-info">
+            <div class="dc-title">Current Weight</div>
+            <div class="dc-val" id="dd-weight">— kg</div>
+          </div>
+        </div>
+        <div class="dash-card" onclick="showModule('sleep')">
+          <div class="dc-icon">😴</div>
+          <div class="dc-info">
+            <div class="dc-title">Last Sleep</div>
+            <div class="dc-val" id="dd-sleep">— hrs</div>
+          </div>
+        </div>
+        <div class="dash-card" onclick="showModule('cardio')">
+          <div class="dc-icon">🏃</div>
+          <div class="dc-info">
+            <div class="dc-title">Cardio Today</div>
+            <div class="dc-val" id="dd-cardio">0 min</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-row2">
+        <div class="streak-panel">
+          <h3>🔥 Active Streaks</h3>
+          <div id="streaksDash"></div>
+        </div>
+        <div class="recent-panel">
+          <h3>📅 Weekly Overview</h3>
+          <div id="weeklyOverview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div id="module-calendar" class="module">
+      <div class="module-header">
+        <h2>📅 Calendar</h2>
+      </div>
+      <div class="cal-nav">
+        <button onclick="calPrev()" class="btn-ghost">← Prev</button>
+        <h3 id="calTitle"></h3>
+        <button onclick="calNext()" class="btn-ghost">Next →</button>
+        <button onclick="calToday()" class="btn-sm">Today</button>
+      </div>
+      <div id="calGrid" class="cal-grid"></div>
+      <div id="calDayDetail" class="cal-day-detail hidden"></div>
+    </div>
+
+    <!-- DIET TRACKER -->
+    <div id="module-diet" class="module">
+      <div class="module-header">
+        <h2>🥗 Diet Tracker</h2>
+        <div class="date-nav">
+          <button onclick="dietPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="dietDate" class="date-display"></span>
+          <button onclick="dietNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="dietToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="diet-summary-bar">
+        <div class="diet-macro"><span>Calories</span><strong id="dc-cal">0</strong><em>/ 2400</em></div>
+        <div class="diet-macro"><span>Protein</span><strong id="dc-prot">0g</strong><em>/ 177g</em></div>
+        <div class="diet-macro"><span>Carbs</span><strong id="dc-carb">0g</strong><em>/ 240g</em></div>
+        <div class="diet-macro"><span>Fats</span><strong id="dc-fat">0g</strong><em>/ 62g</em></div>
+        <div class="diet-macro big"><span>Completion</span><strong id="dc-pct">0%</strong></div>
+      </div>
+      <div class="macro-bars">
+        <div class="mb-row"><span>Calories</span><div class="mb-track"><div class="mb-fill cal-fill" id="mbar-cal"></div></div></div>
+        <div class="mb-row"><span>Protein</span><div class="mb-track"><div class="mb-fill prot-fill" id="mbar-prot"></div></div></div>
+        <div class="mb-row"><span>Carbs</span><div class="mb-track"><div class="mb-fill carb-fill" id="mbar-carb"></div></div></div>
+        <div class="mb-row"><span>Fats</span><div class="mb-track"><div class="mb-fill fat-fill" id="mbar-fat"></div></div></div>
+      </div>
+      <div id="mealsList" class="meals-list"></div>
+      <div class="diet-scores-row">
+        <div class="ds-card"><span>Today</span><strong id="dsc-today">0%</strong></div>
+        <div class="ds-card"><span>This Week</span><strong id="dsc-week">0%</strong></div>
+        <div class="ds-card"><span>This Month</span><strong id="dsc-month">0%</strong></div>
+      </div>
+    </div>
+
+    <!-- CALORIES & MACROS -->
+    <div id="module-calories" class="module">
+      <div class="module-header">
+        <h2>🔥 Calories & Macros</h2>
+      </div>
+      <div class="targets-panel">
+        <h3>Nutrition Targets</h3>
+        <div class="targets-grid">
+          <div class="tg-item"><label>Calories Target</label><div class="tg-val">2350–2450 kcal</div></div>
+          <div class="tg-item"><label>Protein Target</label><div class="tg-val">170–185g</div></div>
+          <div class="tg-item"><label>Carbs Target</label><div class="tg-val">240g</div></div>
+          <div class="tg-item"><label>Fats Target</label><div class="tg-val">60–65g</div></div>
+        </div>
+      </div>
+      <div class="cal-history-panel">
+        <h3>Weekly Nutrition History</h3>
+        <div id="calWeekHistory"></div>
+      </div>
+      <div class="add-food-panel">
+        <h3>Add Custom Food</h3>
+        <div class="add-food-form">
+          <input type="text" id="cf-name" placeholder="Food name" />
+          <input type="number" id="cf-cal" placeholder="Calories" />
+          <input type="number" id="cf-prot" placeholder="Protein (g)" />
+          <input type="number" id="cf-carb" placeholder="Carbs (g)" />
+          <input type="number" id="cf-fat" placeholder="Fat (g)" />
+          <button onclick="addCustomFood()" class="btn-primary">Add Food</button>
+        </div>
+        <div id="customFoodList"></div>
+      </div>
+    </div>
+
+    <!-- WATER -->
+    <div id="module-water" class="module">
+      <div class="module-header">
+        <h2>💧 Water Tracker</h2>
+        <div class="date-nav">
+          <button onclick="waterPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="waterDate" class="date-display"></span>
+          <button onclick="waterNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="waterToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="water-hero">
+        <div class="water-visual">
+          <div class="water-bottle">
+            <div class="water-level" id="waterLevel"></div>
+            <div class="water-amount" id="waterAmount">0 ml</div>
+          </div>
+        </div>
+        <div class="water-info">
+          <div class="water-goal-text" id="waterGoalText">0 / 4000 ml</div>
+          <div class="water-pct" id="waterPct">0%</div>
+          <div class="water-quick">
+            <button onclick="addWater(250)" class="btn-water">+250ml</button>
+            <button onclick="addWater(500)" class="btn-water">+500ml</button>
+            <button onclick="addWater(750)" class="btn-water">+750ml</button>
+            <button onclick="addWater(1000)" class="btn-water">+1L</button>
+          </div>
+          <div class="water-custom">
+            <input type="number" id="waterCustom" placeholder="Custom ml" />
+            <button onclick="addWaterCustom()" class="btn-primary">Add</button>
+          </div>
+          <button onclick="resetWater()" class="btn-danger-sm">Reset Day</button>
+        </div>
+      </div>
+      <div class="water-log" id="waterLog"></div>
+      <div class="water-history">
+        <h3>Weekly History</h3>
+        <div id="waterWeekHistory"></div>
+      </div>
+    </div>
+
+    <!-- SUPPLEMENTS -->
+    <div id="module-supplements" class="module">
+      <div class="module-header">
+        <h2>💊 Supplements</h2>
+        <div class="date-nav">
+          <button onclick="suppPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="suppDate" class="date-display"></span>
+          <button onclick="suppNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="suppToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div id="suppList" class="supp-list"></div>
+      <div class="supp-score-row">
+        <div class="ds-card"><span>Today</span><strong id="supp-today-pct">0%</strong></div>
+        <div class="ds-card"><span>This Week</span><strong id="supp-week-pct">0%</strong></div>
+        <div class="ds-card"><span>This Month</span><strong id="supp-month-pct">0%</strong></div>
+      </div>
+      <div class="supp-history">
+        <h3>Supplement History</h3>
+        <div id="suppHistory"></div>
+      </div>
+    </div>
+
+    <!-- GYM TRACKER -->
+    <div id="module-gym" class="module">
+      <div class="module-header">
+        <h2>💪 Gym Tracker</h2>
+        <div class="date-nav">
+          <button onclick="gymPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="gymDate" class="date-display"></span>
+          <button onclick="gymNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="gymToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="gym-day-form">
+        <div class="form-row">
+          <label>Session Type</label>
+          <select id="gymSessionType">
+            <option value="single">Single Split</option>
+            <option value="double">Double Split (AM)</option>
+            <option value="double-pm">Double Split (PM)</option>
+            <option value="rest">Rest Day</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Body Parts Trained</label>
+          <div class="bp-checkboxes" id="bpCheckboxes"></div>
+        </div>
+        <div class="form-row">
+          <label>Workout Duration (mins)</label>
+          <input type="number" id="gymDuration" placeholder="e.g. 60" />
+        </div>
+        <div class="form-row">
+          <label>Exercises Performed</label>
+          <div id="exerciseEntries"></div>
+          <button onclick="addExerciseEntry()" class="btn-ghost-sm">+ Add Exercise</button>
+        </div>
+        <div class="form-row">
+          <label>Workout Notes</label>
+          <textarea id="gymNotes" placeholder="How was the workout?" rows="3"></textarea>
+        </div>
+        <button onclick="saveGymDay()" class="btn-primary">Save Workout</button>
+      </div>
+      <div class="gym-history">
+        <h3>Recent Workouts</h3>
+        <div id="gymHistory"></div>
+      </div>
+    </div>
+
+    <!-- CARDIO TRACKER -->
+    <div id="module-cardio" class="module">
+      <div class="module-header">
+        <h2>🏃 Cardio Tracker</h2>
+        <div class="date-nav">
+          <button onclick="cardioPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="cardioDate" class="date-display"></span>
+          <button onclick="cardioNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="cardioToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="weight-setting">
+        <label>Current Weight (for calorie calc):</label>
+        <input type="number" id="cardioWeight" placeholder="kg" />
+        <button onclick="saveCardioWeight()" class="btn-sm">Update</button>
+        <span id="cardioWeightDisplay">109 kg</span>
+      </div>
+      <div class="cardio-add-form">
+        <h3>Add Cardio Session</h3>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Activity</label>
+            <select id="cardioActivity">
+              <option>Running</option>
+              <option>Walking</option>
+              <option>Swimming</option>
+              <option>Treadmill Walking</option>
+              <option>Treadmill Running</option>
+              <option>Cycling</option>
+              <option>Stationary Bike</option>
+              <option>Elliptical</option>
+              <option>Stair Climber</option>
+              <option>Jump Rope</option>
+              <option>HIIT</option>
+              <option>Football</option>
+              <option>Badminton</option>
+              <option>Cricket</option>
+              <option>Basketball</option>
+              <option>Yoga</option>
+              <option>Dancing</option>
+              <option>Custom Activity</option>
+            </select>
+          </div>
+          <div class="form-row" id="customActivityRow" style="display:none">
+            <label>Custom Activity Name</label>
+            <input type="text" id="customActivityName" placeholder="Activity name" />
+          </div>
+          <div class="form-row">
+            <label>Duration</label>
+            <div class="duration-inputs">
+              <input type="number" id="cardioDurationH" placeholder="Hrs" min="0" />
+              <input type="number" id="cardioDurationM" placeholder="Mins" min="0" max="59" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Intensity</label>
+            <select id="cardioIntensity">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Very High</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Distance (km)</label>
+            <input type="number" id="cardioDistance" placeholder="Optional" step="0.1" />
+          </div>
+          <div class="form-row">
+            <label>Calories Burned</label>
+            <input type="number" id="cardioCalories" placeholder="Auto-calculated or enter manually" />
+          </div>
+          <div class="form-row full">
+            <label>Notes</label>
+            <input type="text" id="cardioNotes" placeholder="Optional notes" />
+          </div>
+        </div>
+        <button onclick="estimateCardioCalories()" class="btn-ghost-sm">Auto-Calculate Calories</button>
+        <button onclick="addCardioSession()" class="btn-primary">Add Session</button>
+      </div>
+      <div class="cardio-today">
+        <h3>Today's Sessions</h3>
+        <div id="cardioTodaySessions"></div>
+      </div>
+      <div class="cardio-scores-row">
+        <div class="ds-card"><span>Daily Score</span><strong id="csc-daily">0</strong></div>
+        <div class="ds-card"><span>Weekly Score</span><strong id="csc-weekly">0</strong></div>
+        <div class="ds-card"><span>Monthly Score</span><strong id="csc-monthly">0</strong></div>
+      </div>
+    </div>
+
+    <!-- PR TRACKER -->
+    <div id="module-pr" class="module">
+      <div class="module-header">
+        <h2>🏆 PR Tracker</h2>
+      </div>
+      <div class="pr-add-form">
+        <h3>Log a PR</h3>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Exercise</label>
+            <input type="text" id="prExercise" list="exerciseList" placeholder="e.g. Bench Press" />
+            <datalist id="exerciseList">
+              <option>Bench Press</option>
+              <option>Incline Bench Press</option>
+              <option>Squat</option>
+              <option>Deadlift</option>
+              <option>Leg Press</option>
+              <option>Lat Pulldown</option>
+              <option>Shoulder Press</option>
+              <option>Barbell Row</option>
+              <option>Pull Up</option>
+              <option>Dumbbell Curl</option>
+            </datalist>
+          </div>
+          <div class="form-row">
+            <label>Weight (kg)</label>
+            <input type="number" id="prWeight" placeholder="kg" step="0.5" />
+          </div>
+          <div class="form-row">
+            <label>Reps</label>
+            <input type="number" id="prReps" placeholder="reps" />
+          </div>
+          <div class="form-row">
+            <label>Date</label>
+            <input type="date" id="prDate" />
+          </div>
+          <div class="form-row full">
+            <label>Notes</label>
+            <input type="text" id="prNotes" placeholder="Optional notes" />
+          </div>
+        </div>
+        <button onclick="addPR()" class="btn-primary">Save PR</button>
+      </div>
+      <div class="pr-stats">
+        <div class="ds-card"><span>Total PRs</span><strong id="prTotal">0</strong></div>
+        <div class="ds-card"><span>Strongest</span><strong id="prStrongest">—</strong></div>
+        <div class="ds-card"><span>Most Improved</span><strong id="prMostImproved">—</strong></div>
+      </div>
+      <div class="pr-list-panel">
+        <h3>PR History</h3>
+        <input type="text" id="prSearch" placeholder="Search exercise..." oninput="renderPRList()" />
+        <div id="prList"></div>
+      </div>
+    </div>
+
+    <!-- BODY PARTS -->
+    <div id="module-bodyparts" class="module">
+      <div class="module-header">
+        <h2>🫀 Body Part Tracker</h2>
+      </div>
+      <div class="bp-overview" id="bpOverview"></div>
+      <div class="bp-chart">
+        <h3>Training Frequency (Last 30 Days)</h3>
+        <div id="bpFreqChart"></div>
+      </div>
+    </div>
+
+    <!-- WEIGHT & BODY -->
+    <div id="module-weight" class="module">
+      <div class="module-header">
+        <h2>⚖️ Weight & Body Tracker</h2>
+      </div>
+      <div class="weekly-entry-form">
+        <h3>Weekly Check-In (Every Monday)</h3>
+        <div class="form-grid">
+          <div class="form-row"><label>Date</label><input type="date" id="we-date" /></div>
+          <div class="form-row"><label>Weight (kg)</label><input type="number" id="we-weight" step="0.1" placeholder="kg" /></div>
+          <div class="form-row"><label>Height (cm)</label><input type="number" id="we-height" step="0.1" placeholder="cm" /></div>
+          <div class="form-row"><label>Body Fat %</label><input type="number" id="we-bf" step="0.1" placeholder="%" /></div>
+          <div class="form-row"><label>Muscle Mass (kg)</label><input type="number" id="we-muscle" step="0.1" /></div>
+          <div class="form-row"><label>BMI</label><input type="number" id="we-bmi" step="0.1" /></div>
+          <div class="form-row"><label>Visceral Fat</label><input type="number" id="we-visceral" step="0.1" /></div>
+          <div class="form-row"><label>Body Water %</label><input type="number" id="we-water" step="0.1" /></div>
+          <div class="form-row"><label>Protein %</label><input type="number" id="we-protein" step="0.1" /></div>
+          <div class="form-row"><label>Bone Mass (kg)</label><input type="number" id="we-bone" step="0.1" /></div>
+          <div class="form-row"><label>Metabolic Age</label><input type="number" id="we-metage" /></div>
+          <div class="form-row"><label>Lean Body Mass (kg)</label><input type="number" id="we-lbm" step="0.1" /></div>
+        </div>
+        <div class="form-row">
+          <label>Smart Scale Report (image)</label>
+          <input type="file" id="we-scalePhoto" accept="image/*" />
+        </div>
+        <button onclick="saveWeeklyEntry()" class="btn-primary">Save Check-In</button>
+      </div>
+      <div class="weight-history-panel">
+        <h3>Weekly History</h3>
+        <div id="weightHistory"></div>
+      </div>
+      <div class="monthly-report-panel">
+        <h3>Monthly Transformation Report</h3>
+        <div id="monthlyReport"></div>
+      </div>
+    </div>
+
+    <!-- SLEEP -->
+    <div id="module-sleep" class="module">
+      <div class="module-header">
+        <h2>😴 Sleep Tracker</h2>
+        <div class="date-nav">
+          <button onclick="sleepPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="sleepDate" class="date-display"></span>
+          <button onclick="sleepNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="sleepToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="sleep-form">
+        <div class="form-grid">
+          <div class="form-row"><label>Bedtime</label><input type="time" id="sleepBed" /></div>
+          <div class="form-row"><label>Wake Time</label><input type="time" id="sleepWake" /></div>
+          <div class="form-row"><label>Sleep Quality (1-10)</label><input type="range" id="sleepQuality" min="1" max="10" value="7" oninput="document.getElementById('sleepQualityVal').textContent=this.value" /></div>
+          <div class="form-row"><label>Quality</label><span id="sleepQualityVal" class="accent big">7</span></div>
+          <div class="form-row full"><label>Notes</label><input type="text" id="sleepNotes" placeholder="How was your sleep?" /></div>
+        </div>
+        <button onclick="saveSleep()" class="btn-primary">Save Sleep</button>
+      </div>
+      <div class="sleep-today-info" id="sleepTodayInfo"></div>
+      <div class="sleep-history">
+        <h3>Sleep History</h3>
+        <div id="sleepHistory"></div>
+      </div>
+    </div>
+
+    <!-- MOOD & ENERGY -->
+    <div id="module-mood" class="module">
+      <div class="module-header">
+        <h2>😊 Mood & Energy Tracker</h2>
+        <div class="date-nav">
+          <button onclick="moodPrevDay()" class="btn-ghost">← Prev</button>
+          <span id="moodDate" class="date-display"></span>
+          <button onclick="moodNextDay()" class="btn-ghost">Next →</button>
+          <button onclick="moodToday()" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <div class="mood-form">
+        <div class="mood-selector">
+          <label>Mood</label>
+          <div class="emoji-row" id="moodEmojis">
+            <button class="emoji-btn" onclick="selectMood(1)" title="Terrible">😞</button>
+            <button class="emoji-btn" onclick="selectMood(2)" title="Bad">😕</button>
+            <button class="emoji-btn" onclick="selectMood(3)" title="Okay">😐</button>
+            <button class="emoji-btn" onclick="selectMood(4)" title="Good">🙂</button>
+            <button class="emoji-btn" onclick="selectMood(5)" title="Great">😄</button>
+            <button class="emoji-btn" onclick="selectMood(6)" title="Excellent">🤩</button>
+          </div>
+          <input type="hidden" id="moodValue" value="0" />
+        </div>
+        <div class="form-row">
+          <label>Energy Level (1–10)</label>
+          <input type="range" id="energyLevel" min="1" max="10" value="5" oninput="document.getElementById('energyVal').textContent=this.value" />
+          <span id="energyVal" class="accent big">5</span>
+        </div>
+        <div class="form-row">
+          <label>Stress Level (1–10)</label>
+          <input type="range" id="stressLevel" min="1" max="10" value="3" oninput="document.getElementById('stressVal').textContent=this.value" />
+          <span id="stressVal" class="accent big">3</span>
+        </div>
+        <div class="form-row full">
+          <label>Notes</label>
+          <textarea id="moodNotes" placeholder="How are you feeling today?" rows="3"></textarea>
+        </div>
+        <button onclick="saveMood()" class="btn-primary">Save</button>
+      </div>
+      <div class="mood-today-info" id="moodTodayInfo"></div>
+      <div class="mood-history">
+        <h3>7-Day Mood & Energy</h3>
+        <div id="moodHistory"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS PHOTOS -->
+    <div id="module-photos" class="module">
+      <div class="module-header">
+        <h2>📸 Progress Photos</h2>
+      </div>
+      <div class="photo-upload-panel">
+        <h3>Upload Photos</h3>
+        <div class="photo-upload-grid">
+          <div class="photo-slot">
+            <label>Front Photo</label>
+            <input type="file" id="photoFront" accept="image/*" onchange="previewPhoto('front', this)" />
+            <div class="photo-preview" id="prevFront"><span>No photo</span></div>
+          </div>
+          <div class="photo-slot">
+            <label>Side Photo</label>
+            <input type="file" id="photoSide" accept="image/*" onchange="previewPhoto('side', this)" />
+            <div class="photo-preview" id="prevSide"><span>No photo</span></div>
+          </div>
+          <div class="photo-slot">
+            <label>Back Photo</label>
+            <input type="file" id="photoBack" accept="image/*" onchange="previewPhoto('back', this)" />
+            <div class="photo-preview" id="prevBack"><span>No photo</span></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Date</label>
+          <input type="date" id="photoDate" />
+        </div>
+        <div class="form-row">
+          <label>Notes</label>
+          <input type="text" id="photoNotes" placeholder="Optional notes" />
+        </div>
+        <button onclick="savePhotos()" class="btn-primary">Save Photos</button>
+      </div>
+      <div class="photo-gallery">
+        <h3>Photo Timeline</h3>
+        <div id="photoGallery"></div>
+      </div>
+    </div>
+
+    <!-- FITNESS JOURNAL -->
+    <div id="module-journal" class="module">
+      <div class="module-header">
+        <h2>📓 Fitness Journal</h2>
+      </div>
+      <div class="journal-form">
+        <div class="form-row">
+          <label>Date</label>
+          <input type="date" id="journalDate" />
+        </div>
+        <div class="form-row">
+          <label>Entry Title</label>
+          <input type="text" id="journalTitle" placeholder="e.g. Leg Day Breakthrough!" />
+        </div>
+        <div class="form-row">
+          <label>Journal Entry</label>
+          <textarea id="journalBody" placeholder="Write your thoughts, achievements, challenges..." rows="8"></textarea>
+        </div>
+        <div class="form-row">
+          <label>Tags</label>
+          <input type="text" id="journalTags" placeholder="e.g. gym, diet, motivation" />
+        </div>
+        <button onclick="saveJournalEntry()" class="btn-primary">Save Entry</button>
+      </div>
+      <div class="journal-entries">
+        <h3>All Entries</h3>
+        <input type="text" id="journalSearch" placeholder="Search entries..." oninput="renderJournalEntries()" />
+        <div id="journalList"></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="module-analytics" class="module">
+      <div class="module-header">
+        <h2>📊 Analytics Dashboard</h2>
+      </div>
+      <div class="analytics-tabs">
+        <button class="atab active" onclick="showAnalyticTab('overview')">Overview</button>
+        <button class="atab" onclick="showAnalyticTab('diet')">Diet</button>
+        <button class="atab" onclick="showAnalyticTab('fitness')">Fitness</button>
+        <button class="atab" onclick="showAnalyticTab('body')">Body</button>
+        <button class="atab" onclick="showAnalyticTab('wellness')">Wellness</button>
+      </div>
+      <div id="analytics-overview" class="atab-panel active">
+        <div id="analyticsOverview"></div>
+      </div>
+      <div id="analytics-diet" class="atab-panel">
+        <div id="analyticsDiet"></div>
+      </div>
+      <div id="analytics-fitness" class="atab-panel">
+        <div id="analyticsFitness"></div>
+      </div>
+      <div id="analytics-body" class="atab-panel">
+        <div id="analyticsBody"></div>
+      </div>
+      <div id="analytics-wellness" class="atab-panel">
+        <div id="analyticsWellness"></div>
+      </div>
+    </div>
+
+    <!-- STREAKS -->
+    <div id="module-streaks" class="module">
+      <div class="module-header">
+        <h2>🔥 Streaks</h2>
+      </div>
+      <div id="streaksPanel"></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div id="module-achievements" class="module">
+      <div class="module-header">
+        <h2>🎖️ Achievements</h2>
+      </div>
+      <div id="achievementsPanel"></div>
+    </div>
+
+    <!-- BACKUP & RESTORE -->
+    <div id="module-backup" class="module">
+      <div class="module-header">
+        <h2>💾 Backup & Restore</h2>
+      </div>
+      <div class="backup-panel">
+        <div class="backup-section">
+          <h3>Export Data</h3>
+          <p>Download all your DietOS data as a JSON file.</p>
+          <button onclick="exportData()" class="btn-primary">⬇ Export Backup</button>
+        </div>
+        <div class="backup-section">
+          <h3>Import Data</h3>
+          <p>Restore from a previously exported backup file.</p>
+          <input type="file" id="importFile" accept=".json" />
+          <button onclick="importData()" class="btn-primary">⬆ Import Backup</button>
+        </div>
+        <div class="backup-section danger-zone">
+          <h3>⚠ Danger Zone</h3>
+          <p>Clear all stored data. This cannot be undone.</p>
+          <button onclick="clearAllData()" class="btn-danger">🗑 Clear All Data</button>
+        </div>
+        <div class="backup-info">
+          <h3>Storage Info</h3>
+          <div id="storageInfo"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
